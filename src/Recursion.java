@@ -94,6 +94,17 @@ public class Recursion {
 
     }
 
+    static void reverseString(char[] s, int left, int right){
+        if(left >= right) return ;
+
+        char temp = s[left];
+        s[left] = s[right];
+        s[right] = temp;
+
+        reverseString(s, left+1, right-1);
+    }
+
+
     public static void main(String[] args) {
 //        System.out.println(find(4));
 
@@ -117,15 +128,21 @@ public class Recursion {
 //        int[] a = {2,7,5,6};
 //        System.out.println(arraySorted(a, 0, 4));
 
-        int[] arr = {2,3,6,7};
-        int n = arr.length;
-        List<Integer> diary = new ArrayList<>();
-        List<List<Integer>> res = new ArrayList<>();
-        combinationSum(arr, n, 0, diary, res, 0, 7 );
+//        int[] arr = {2,3,6,7};
+//        int n = arr.length;
+//        List<Integer> diary = new ArrayList<>();
+//        List<List<Integer>> res = new ArrayList<>();
+//        combinationSum(arr, n, 0, diary, res, 0, 7 );
+//
+//        System.out.println(res);
 
-        System.out.println(res);
+      char[] s = {'h', 'e', 'l', 'l', 'o'};
+      reverseString(s, 0, s.length-1);
+      for(int i=0; i<s.length; i++){
+          System.out.print(s[i] + ", ");
+        }
+
 
 
     }
-
 }
